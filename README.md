@@ -1,11 +1,12 @@
 # downbeat
 
-A command line tool for drum arrangements and Logic Pro.
+A command line tool for drum arrangements, EZbass MIDI and Logic Pro.
 
 | Group | Does | Needs |
 | --- | --- | --- |
 | `downbeat midi` | Builds, inspects, edits and humanizes drum MIDI. Lists ports. | macOS 15+ |
 | `downbeat ezdrummer` | Reads saved EZdrummer 3 projects. | macOS 15+ |
+| `downbeat ezbass` | Reads the articulations of EZbass MIDI files. | macOS 15+ |
 | `downbeat logic` | Starts projects, controls playback, tracks, mixer and plugins, edits notes. | Logic Pro (English), Accessibility and Automation permissions |
 
 ## Install
@@ -41,6 +42,14 @@ downbeat midi inspect "/tmp/artemis/chorus/08 fill a.mid" --arrangement examples
 ```bash
 downbeat midi edit examples/artemis.json examples/artemis-ride.json --dry-run
 ```
+
+## EZbass articulations
+
+```bash
+downbeat ezbass inspect clip.mid
+```
+
+See [EZbass](docs/ezbass.md).
 
 ## Logic Pro setup
 
@@ -232,6 +241,7 @@ downbeat logic note import notes.json --track 1 --bar 3 --project MySong
 - [Commands](docs/commands.md)
 - [Arrangements](docs/arrangements.md)
 - [EZdrummer](docs/ezdrummer.md)
+- [EZbass](docs/ezbass.md)
 - [Plan](PLAN.md)
 - [How it works and limits](docs/how-it-works.md)
 - Agent skill: [skills/downbeat](https://github.com/nvictor/skills/tree/main/downbeat)
@@ -250,4 +260,4 @@ The skill runs `scripts/check-update.sh` before using downbeat, and tells the us
 
 [MIT](LICENSE)
 
-Logic and Logic Pro are trademarks of Apple Inc., registered in the U.S. and other countries and regions. This project is not affiliated with or endorsed by Apple Inc. EZdrummer is a trademark of Toontrack Music AB, which is not affiliated with this project either.
+Logic and Logic Pro are trademarks of Apple Inc., registered in the U.S. and other countries and regions. This project is not affiliated with or endorsed by Apple Inc. EZdrummer and EZbass are trademarks of Toontrack Music AB, which is not affiliated with this project either.

@@ -11,6 +11,8 @@ downbeat midi humanize <arrangement.json> --section s --seed n [--timing q] [--v
                        [--part p] [--bars r] [--articulation a] [--clear] [--dry-run]
 downbeat midi ports [--json]
 downbeat ezdrummer inspect <project.ezd3p> [--notes] [--json]
+downbeat ezbass inspect <file.mid>... [--json]
+downbeat ezbass survey <folder>... [--top n] [--json]
 downbeat logic check [--json]
 downbeat logic inspect [--menus] [--json]
 downbeat logic status [--json]
@@ -61,7 +63,7 @@ downbeat logic note velocity <region> --project <name> --value n
 downbeat logic note quantize <region> --project <name> --division 1/16
 ```
 
-See [Arrangements](arrangements.md) and [EZdrummer](ezdrummer.md).
+See [Arrangements](arrangements.md), [EZdrummer](ezdrummer.md) and [EZbass](ezbass.md).
 
 `<region>` is any of `--region <name>`, `--track <name|number>`, `--bar n`, matching one region.
 `--bar` is the bar the region starts in. MIDI export, import and note commands need a region on bar lines.

@@ -376,4 +376,8 @@ public struct TransposeError: Error, CustomStringConvertible {
 
 public struct LayoutError: Error, CustomStringConvertible {
     public let description: String
+
+    public init(description: String) {
+        self.description = description
+    }
 }

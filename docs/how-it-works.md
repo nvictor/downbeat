@@ -1,6 +1,6 @@
 # How downbeat works, and its limits
 
-Covers `downbeat logic`. The other groups work on files: see [Arrangements](arrangements.md) and [EZdrummer](ezdrummer.md).
+Covers `downbeat logic`. The other groups work on files: see [Arrangements](arrangements.md), [EZdrummer](ezdrummer.md) and [EZbass](ezbass.md).
 
 downbeat drives Logic Pro through accessibility, keystrokes, mouse clicks, AppleScript and MIDI files.
 

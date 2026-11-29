@@ -71,10 +71,7 @@ public struct MIDIReport: Encodable, Sendable {
         func metas(_ type: UInt8) -> [SMFEvent] { ordered.filter { $0.bytes.starts(with: [0xFF, type]) } }
         func text(_ event: SMFEvent) -> String { String(decoding: event.bytes.dropFirst(2), as: UTF8.self) }
 
-        let signatures: [(tick: Int, meter: Meter)] = metas(0x58).compactMap { event in
-            guard event.bytes.count >= 4, event.bytes[2] > 0, event.bytes[3] <= 5 else { return nil }
-            return (event.tick, Meter(numerator: Int(event.bytes[2]), denominator: 1 << Int(event.bytes[3])))
-        }
+        let signatures = smf.signatures
         let length = smf.bounds.end
         let paired = smf.pairedNotes()
 
@@ -107,13 +104,7 @@ public struct MIDIReport: Encodable, Sendable {
         length: Int, drumMap: DrumMap
     ) -> (bars: [Bar], starts: [Int]) {
         func beats(_ tick: Int) -> Double { (Double(tick) / Double(ppq) * 1_000_000).rounded() / 1_000_000 }
-        var layout: [(start: Int, meter: Meter)] = []
-        var start = 0
-        while start < length && layout.count < 100_000 {
-            let meter = signatures.last { $0.tick <= start }?.meter ?? .common
-            layout.append((start, meter))
-            start += max(meter.numerator * ppq * 4 / meter.denominator, 1)
-        }
+        let layout = SMF.barLayout(ticksPerQuarter: ppq, signatures: signatures, length: length)
 
         var graces: [Int: SMFNote] = [:]
         var folded: Set<Int> = []
