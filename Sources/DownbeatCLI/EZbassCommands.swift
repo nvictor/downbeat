@@ -42,6 +42,7 @@ struct EZbass: ParsableCommand {
                 for (kind, count) in report.unknownEvents.sorted(by: { $0.key < $1.key }) {
                     print("  unknown  \(kind)  \(count)")
                 }
+                if report.slideSteps > 0 { print("  slide steps  \(report.slideSteps)") }
                 if report.unpairedNotes > 0 { print("  unpaired notes  \(report.unpairedNotes)") }
             }
         }
@@ -51,8 +52,11 @@ struct EZbass: ParsableCommand {
             func range(_ span: ClipReport.Span) -> String {
                 span.low == span.high ? "\(span.low)" : "\(span.low)-\(span.high)"
             }
-            var words = note.keyswitches
-            if let bend = note.bend { words.append("bend \(range(bend))") }
+            var words = note.techniques
+            if let bend = note.bend {
+                words.removeAll { $0 == "bend" }
+                words.append("bend \(range(bend))")
+            }
             if let vibrato = note.vibrato { words.append("vibrato \(range(vibrato))") }
             if let damping = note.damping { words.append("damping \(range(damping))") }
             if note.sustain { words.append("sustain") }

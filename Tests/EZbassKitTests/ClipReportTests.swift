@@ -27,23 +27,23 @@ private func raw(_ events: [[UInt8]]) -> Data {
         note(1940, 23, length: 10), note(1920, 45, velocity: 124),
         note(3840, 23, length: 10), note(3840, 28, length: 10), note(3840, 45, velocity: 90),
     ]), file: "test.mid")
-    #expect(report.notes.map(\.keyswitches) == [["ghost note"], [], ["pop"], ["slap", "ghost note"]])
+    #expect(report.notes.map(\.techniques) == [["ghost note"], [], ["pop"], ["slap", "ghost note"]])
     #expect(report.bars.map(\.notes.count) == [3, 1])
     #expect(report.unusedKeyswitches.isEmpty)
 }
 
 @Test func holdsASwitchOverSeveralNotes() throws {
     let report = try ClipReport(data: clip([
-        note(0, 30, length: 1920), note(0, 45), note(960, 47), note(1920, 48),
+        note(0, 32, length: 1920), note(0, 45), note(960, 47), note(1920, 48),
     ]), file: "test.mid")
-    #expect(report.notes.map(\.keyswitches) == [["slide"], ["slide"], []])
+    #expect(report.notes.map(\.techniques) == [["legato"], ["legato"], []])
 }
 
 @Test func namesUnknownKeysAndCountsUnusedOnes() throws {
     let report = try ClipReport(data: clip([
-        note(0, 15, length: 10), note(0, 45), note(4800, 32, length: 10),
+        note(0, 18, length: 10), note(0, 45), note(4800, 32, length: 10),
     ]), file: "test.mid")
-    #expect(report.notes.map(\.keyswitches) == [["key 15"]])
+    #expect(report.notes.map(\.techniques) == [["key 18"]])
     #expect(report.unusedKeyswitches == ["legato": 1])
 }
 
@@ -51,7 +51,7 @@ private func raw(_ events: [[UInt8]]) -> Data {
     let report = try ClipReport(data: raw([
         [0, 0xB0, 67, 40],
         [0, 0x90, 45, 100],
-        [0, 0xB0, 99, 1],
+        [0, 0xB0, 99, 5],
         [10, 0xA0, 45, 80],
         [0x87, 0x40, 0x80, 45, 0],
         [0, 0xB0, 67, 0],
@@ -66,6 +66,56 @@ private func raw(_ events: [[UInt8]]) -> Data {
     #expect(notes[0].damping == .init(low: 40, high: 40))
     #expect(notes[1].articulations == ["vibrato", "pitch wheel"])
     #expect(report.unknownEvents == ["CC 99": 1])
+}
+
+@Test func foldsSlideStepsIntoTheTarget() throws {
+    let report = try ClipReport(data: clip([
+        note(0, 40, length: 1000),
+        note(900, 30, length: 60),
+        note(900, 19, length: 20), note(920, 41, length: 80),
+        note(920, 19, length: 20), note(940, 42, length: 80),
+        note(961, 43),
+    ]), file: "test.mid")
+    #expect(report.notes.map(\.pitch) == [40, 43])
+    #expect(report.notes.map(\.techniques) == [[], ["slide"]])
+    #expect(report.slideSteps == 2)
+    #expect(report.unusedKeyswitches.isEmpty)
+}
+
+@Test func keepsTheLastStepAsTheArrivalOrSlidesOut() throws {
+    func run(lastVelocity: Int) throws -> ClipReport {
+        try ClipReport(data: clip([
+            note(0, 40, length: 1000),
+            note(900, 30, length: 40),
+            note(900, 19, length: 20), note(920, 41, length: 80),
+            note(920, 19, length: 20), note(940, 42, velocity: lastVelocity, length: 80),
+        ]), file: "test.mid")
+    }
+    #expect(try run(lastVelocity: 100).notes.map(\.pitch) == [40, 42])
+    #expect(try run(lastVelocity: 100).notes.map(\.techniques) == [[], ["slide"]])
+    #expect(try run(lastVelocity: 20).notes.map(\.techniques) == [["slide out"]])
+}
+
+@Test func foldsAGraceNoteIntoTheMainNote() throws {
+    let report = try ClipReport(data: clip([
+        note(0, 36, length: 10), note(5, 38),
+        note(1920, 40, length: 10), note(1925, 38),
+    ]), file: "test.mid")
+    #expect(report.notes.map(\.techniques) == [["grace slide up"], ["grace slide down"]])
+}
+
+@Test func pairsANoteOfNoLengthWrittenEndFirst() throws {
+    let report = try ClipReport(data: raw([
+        [0, 0x80, 45, 0],
+        [0, 0x90, 45, 100],
+        [0, 0xB0, 99, 1],
+        [0, 0xB0, 98, 1],
+        [0, 0xB0, 6, 38],
+        [0, 0xB0, 38, 40],
+    ]), file: "test.mid")
+    #expect(report.notes.map(\.duration) == [0])
+    #expect(report.unpairedNotes == 0)
+    #expect(report.unknownEvents.isEmpty)
 }
 
 @Test func surveysEachLibrary() throws {
