@@ -27,7 +27,7 @@ let package = Package(
         ),
         .testTarget(name: "MIDIKitTests", dependencies: ["MIDIKit"]),
         .testTarget(name: "DownbeatKitTests", dependencies: ["DownbeatKit"]),
-        .testTarget(name: "EZdrummerKitTests", dependencies: ["EZdrummerKit"]),
+        .testTarget(name: "EZdrummerKitTests", dependencies: ["EZdrummerKit", "MIDIKit"]),
         .testTarget(name: "EZbassKitTests", dependencies: ["EZbassKit", "MIDIKit"]),
     ]
 )

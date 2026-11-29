@@ -11,6 +11,7 @@ downbeat midi humanize <arrangement.json> --section s --seed n [--timing q] [--v
                        [--part p] [--bars r] [--articulation a] [--clear] [--dry-run]
 downbeat midi ports [--json]
 downbeat ezdrummer inspect <project.ezd3p> [--notes] [--json]
+downbeat ezdrummer survey <folder>... [--map m] [--top n] [--json]
 downbeat ezbass inspect <file.mid>... [--json]
 downbeat ezbass survey <folder>... [--top n] [--json]
 downbeat logic check [--json]

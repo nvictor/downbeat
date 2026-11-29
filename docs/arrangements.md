@@ -72,20 +72,22 @@ A real file needs one section for each PAL letter. See [artemis.json](../example
 { "extends": "ezdrummer", "articulations": { "ride-bell": 53 }, "voices": { "ride": ["ride-bow", "ride-bell"] } }
 ```
 
-The 53 above is an example. Check pitches in your kit.
+`ezdrummer` holds the note map of the EZdrummer 3 Main Room library.
 
-| `ezdrummer` articulation | Pitch | Checked |
-| --- | --- | --- |
-| `floor-tom-1-center` | 43 | Named in a saved project |
-| `crash-1` | 49 | Named in a saved project |
-| `ride-bow` | 51 | Named in a saved project |
-| `hi-hat-tight-tip` | 63 | Named in a saved project |
-| `kick` | 36 | Inferred |
-| `snare-center` | 38 | Inferred |
-| `hi-hat-tight-edge` | 62 | Inferred |
+| Voice | Articulations (pitch) |
+| --- | --- |
+| `kick` | `kick` 36 |
+| `snare` | `snare-center` 38, `snare-rimshot` 40, `snare-edge` 33, `snare-sidestick` 37, `snare-rim-only` 71 |
+| `toms` | `racktom-1` to `3` at 48, 47, 45; `floor-tom-1` and `2` at 43, 41. Each with `-center`, `-rimshot`, `-rim-only` |
+| `hi-hat` | `hi-hat-tight-edge` 62, `-tight-tip` 63, `-closed-edge` 22, `-closed-tip` 61, `-open-edge-0` to `5`, `-open-tip-0` to `5` |
+| `hi-hat-foot` | `hi-hat-pedal-closed` 21, `hi-hat-pedal-open` 23 |
+| `cymbals` | `crash-1` 49, `crash-2` 86, `crash-3` 57, `crash-4` 98. Each with `-bow-tip`, `-muted` |
+| `ride` | `ride-bow` 51, `ride-bell` 53, `ride-edge` 59, `ride-muted` 118 |
 
-- Voices: `snare`, `toms`, `cymbals`, `hi-hat`, `ride`.
-- Checked against the EZX 70s library only.
+- Main Room has more pitches for many articulations. Reading names them too.
+- Main Room calls pitch 49 Crash 2 and pitch 86 Crash 1. The names here keep `crash-1` at 49.
+- Other libraries may give a cymbal pitch to another cymbal.
+- A new name in a map that extends `ezdrummer` takes over its pitch.
 
 ## Build
 

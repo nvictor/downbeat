@@ -1,6 +1,7 @@
 import ArgumentParser
 import Foundation
 import EZbassKit
+import MIDIKit
 
 struct EZbass: ParsableCommand {
     static let configuration = CommandConfiguration(

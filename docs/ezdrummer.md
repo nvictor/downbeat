@@ -29,6 +29,19 @@ downbeat ezdrummer inspect ~/Music/"EZdrummer 3"/artemis.ezd3p --notes
 - The format is undocumented. Read from projects of version 3.1.2. Other versions get a warning.
 - Tested on one real project, which stayed byte for byte the same.
 
+## Survey MIDI libraries
+
+```bash
+downbeat ezdrummer survey "/Library/Application Support/EZDrummer/Midi"
+```
+
+- Counts articulations, flams, chokes and unknown events per library.
+- A folder below one named `Midi` is a library of its own.
+- Names come from `--map`, `ezdrummer` by default. Unnamed pitches show as numbers.
+- `--top` sets the rows per list. `--json` lists every row, with its files.
+- A choke is polyphonic aftertouch on a cymbal's pitches (Choke row), or channel aftertouch (Choke All). Read from a clip programmed in the Grid Editor, `pan-drums/calibration.mid`.
+- A flam is read from timing: a quieter note of the same pitch up to 1/8 quarter before another.
+
 ## Controls
 
 Checked on November 27, 2026, with EZdrummer 3.1.2. No UI automation was written.

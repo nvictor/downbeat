@@ -5,7 +5,7 @@ A command line tool for drum arrangements, EZbass MIDI and Logic Pro.
 | Group | Does | Needs |
 | --- | --- | --- |
 | `downbeat midi` | Builds, inspects, edits and humanizes drum MIDI. Lists ports. | macOS 15+ |
-| `downbeat ezdrummer` | Reads saved EZdrummer 3 projects. | macOS 15+ |
+| `downbeat ezdrummer` | Reads saved EZdrummer 3 projects. Surveys drum MIDI libraries. | macOS 15+ |
 | `downbeat ezbass` | Reads the articulations of EZbass MIDI files. | macOS 15+ |
 | `downbeat logic` | Starts projects, controls playback, tracks, mixer and plugins, edits notes. | Logic Pro (English), Accessibility and Automation permissions |
 
