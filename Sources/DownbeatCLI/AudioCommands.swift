@@ -5,9 +5,33 @@ import DownbeatKit
 struct AudioCommands: ParsableCommand {
     static let configuration = CommandConfiguration(
         commandName: "audio",
-        abstract: "Move audio files in and out of tracks.",
-        subcommands: [Import.self, Export.self]
+        abstract: "Import, export and convert audio.",
+        subcommands: [Import.self, Export.self, ToMIDI.self]
     )
+
+    struct ToMIDI: ParsableCommand {
+        static let configuration = CommandConfiguration(
+            commandName: "to-midi",
+            abstract: "Create a MIDI track from an audio region using Flex Pitch. Does not save the project."
+        )
+
+        @OptionGroup var region: RegionOptions
+        @OptionGroup var target: ProjectOption
+
+        @Flag(help: "Print JSON.")
+        var json = false
+
+        func run() throws {
+            let result = try target.app().convertFlexPitch(region.reference)
+            if json {
+                try printJSON(result)
+                return
+            }
+            let track = result.track.number.map { "track \($0)" } ?? "track"
+            let notes = result.noteCount.map { "\($0) notes" } ?? "note count unavailable"
+            print("\(result.region)  \(track) \(result.track.name)  \(notes)")
+        }
+    }
 
     struct Import: ParsableCommand {
         static let configuration = CommandConfiguration(

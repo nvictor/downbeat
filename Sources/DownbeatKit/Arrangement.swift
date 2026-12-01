@@ -92,7 +92,7 @@ extension LogicApp {
             throw DownbeatError("The track \(match.track) was not found.")
         }
         try activate()
-        try select(regionStartingAt: bar, on: track.name)
+        try select(regionStartingAt: bar, on: track.name, named: match.name)
         return try selectedPlacement()
     }
 

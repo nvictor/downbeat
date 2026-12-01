@@ -391,15 +391,15 @@ extension LogicApp {
         try wait("\(track) to be selected") { isSelected() ? true : nil }
     }
 
-    func select(regionStartingAt bar: Int, on track: String) throws {
+    func select(regionStartingAt bar: Int, on track: String, named name: String? = nil) throws {
         let lane = try element(inGroup: "Tracks contents", described: track)
         let starting = lane.children.filter {
             $0.string(kAXHelpAttribute).flatMap(Self.position)?.startBar == bar
+                && (name == nil || Self.regionName($0.string(kAXDescriptionAttribute) ?? "") == name)
         }
         guard let region = starting.first else {
             throw DownbeatError("No region starts in bar \(bar) on \(track).")
         }
-        // Regions are picked by bar here, so two in one bar cannot be told apart.
         guard starting.count == 1 else {
             throw DownbeatError("\(starting.count) regions start in bar \(bar) on \(track).")
         }
@@ -414,7 +414,7 @@ extension LogicApp {
         }
         try wait("only the original region to be selected") {
             let placement = try? selectedPlacement()
-            return placement?.track == track && placement?.startBar == bar ? true : nil
+            return placement?.track == track && region.bool(kAXSelectedAttribute) == true ? true : nil
         }
     }
 

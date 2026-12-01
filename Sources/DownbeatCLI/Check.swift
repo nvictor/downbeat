@@ -14,7 +14,8 @@ struct Check: ParsableCommand {
         } else {
             let unknown = "unknown"
             print("Accessibility: \(environment.accessibilityTrusted ? "granted" : "missing")")
-            print("Logic Pro:     \(environment.running ? "running" : "not running") \(environment.version ?? "")")
+            let status = environment.running.map { $0 ? "running" : "not running" } ?? unknown
+            print("Logic Pro:     " + [status, environment.version].compactMap { $0 }.joined(separator: " "))
             print("Language:      \(environment.language ?? unknown)")
             print("Project:       \(environment.projectPath ?? unknown)")
             for problem in environment.problems { print("! \(problem)") }

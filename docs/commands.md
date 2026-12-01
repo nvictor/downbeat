@@ -33,6 +33,7 @@ downbeat logic track rename <track> <new name> --project <name>
 downbeat logic track select <track> --project <name>
 downbeat logic track mute <track> [--off] --project <name>
 downbeat logic track solo <track> [--off] --project <name>
+downbeat logic track flex-pitch <track> --project <name>
 downbeat logic mixer volume <track> --db n --project <name>           # up to +6, or -inf
 downbeat logic mixer pan <track> --value n --project <name>           # -64 to 63
 downbeat logic marker create <name> --bar n --project <name>
@@ -42,6 +43,7 @@ downbeat logic plugin remove <track> <plugin> --project <name>
 downbeat logic plugin bypass <track> <plugin> [--off] --project <name>
 downbeat logic audio import <file> --track t --bar n --project <name>
 downbeat logic audio export --track t --output <file.wav>
+downbeat logic audio to-midi <region> --project <name> [--json]
 downbeat logic midi import <file.mid> [--bar n] --project <name>      # adds tracks
 downbeat logic region list [--track t] [--json]
 downbeat logic region create --track t --bar n [--bars 1] [--name n] --project <name>
@@ -68,6 +70,14 @@ See [Arrangements](arrangements.md), [EZdrummer](ezdrummer.md) and [EZbass](ezba
 
 `<region>` is any of `--region <name>`, `--track <name|number>`, `--bar n`, matching one region.
 `--bar` is the bar the region starts in. MIDI export, import and note commands need a region on bar lines.
+
+`track flex-pitch` sets the mode for an audio track. `audio to-midi` enables Flex Pitch
+when needed, waits for Logic Pro to enable conversion, and adds a software instrument track.
+It reports the new track, region and note count when the Piano Roll exposes it.
+Regions can start and end between bar lines. Neither command saves the project.
+
+`logic check` reports an unknown Logic Pro process status when it cannot see a running
+instance and lacks Accessibility access. In JSON, `running` is omitted in that case.
 
 ## Planned
 

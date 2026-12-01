@@ -3,7 +3,7 @@ import ApplicationServices
 
 public struct Environment: Codable, Sendable {
     public let accessibilityTrusted: Bool
-    public let running: Bool
+    public let running: Bool?
     public let version: String?
     public let language: String?
     public let projectName: String?
@@ -18,9 +18,9 @@ public struct Environment: Codable, Sendable {
                 : "Accessibility"
             result.append("Grant Accessibility in System Settings > Privacy & Security > \(list).")
         }
-        if !running { result.append("Open Logic Pro.") }
+        if running == false { result.append("Open Logic Pro.") }
         if let language, !language.hasPrefix("en") { result.append("Only the English UI is supported.") }
-        if accessibilityTrusted && running && projectName == nil { result.append("Open a project.") }
+        if accessibilityTrusted && running == true && projectName == nil { result.append("Open a project.") }
         if openDialog == true { result.append("Close the open dialog in Logic Pro.") }
         return result
     }
@@ -46,15 +46,18 @@ public struct LogicApp {
     }
 
     public static func environment() -> Environment {
+        let trusted = AXIsProcessTrusted()
         let running = process
+        // A restricted session can miss a running app. Treat that result as inconclusive.
+        let runningStatus: Bool? = running != nil ? true : (trusted ? false : nil)
         let bundle = running?.bundleURL.flatMap { Bundle(url: $0) }
         let app = try? LogicApp()
         let window = app?.projectWindow
         // An app-specific language setting wins over the system one.
         let languages = CFPreferencesCopyAppValue("AppleLanguages" as CFString, bundleIdentifier as CFString) as? [String]
         return Environment(
-            accessibilityTrusted: AXIsProcessTrusted(),
-            running: running != nil,
+            accessibilityTrusted: trusted,
+            running: runningStatus,
             version: bundle?.infoDictionary?["CFBundleShortVersionString"] as? String,
             language: languages?.first ?? Locale.preferredLanguages.first,
             projectName: window.flatMap { $0.path.map { Self.projectName(path: $0) } },

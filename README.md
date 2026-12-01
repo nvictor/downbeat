@@ -64,6 +64,9 @@ Allow what it lists under System Settings > Privacy & Security, then run it agai
 - Accessibility: on macOS 27, the list is named Device Control and Data Access. Turn on the terminal app that runs `downbeat`, then quit and reopen it.
 - Automation: allow it when macOS asks.
 
+If Accessibility is missing and `check` cannot see Logic Pro, it reports the
+process status as `unknown`.
+
 ## Start a project
 
 Once: save an empty project in Logic Pro, then keep it as the template.
@@ -181,6 +184,25 @@ downbeat logic audio import take.wav --track "Vocals" --bar 5 --project "Night D
 ```bash
 downbeat logic audio export --track "Vocals" --output vocals.wav
 ```
+
+## Convert audio to MIDI with Flex Pitch
+
+```bash
+downbeat logic audio to-midi --track "Bass" --bar 1 --project "Night Drive"
+```
+
+This converts one monophonic audio region, enables Flex Pitch as needed, and
+waits for Logic Pro to make the conversion available. It adds a software
+instrument track and reports the new region and note count when Logic exposes
+the count. The source audio stays in the project.
+
+To set the track's Flex mode without creating a MIDI region:
+
+```bash
+downbeat logic track flex-pitch "Bass" --project "Night Drive"
+```
+
+Both commands leave the project unsaved.
 
 ## Split and join
 

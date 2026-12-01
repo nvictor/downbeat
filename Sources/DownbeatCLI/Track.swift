@@ -7,8 +7,24 @@ struct TrackCommands: ParsableCommand {
     static let configuration = CommandConfiguration(
         commandName: "track",
         abstract: "List, create, rename, select, mute and solo tracks.",
-        subcommands: [List.self, Create.self, Rename.self, Select.self, Mute.self, Solo.self]
+        subcommands: [List.self, Create.self, Rename.self, Select.self, Mute.self, Solo.self, FlexPitch.self]
     )
+
+    struct FlexPitch: ParsableCommand {
+        static let configuration = CommandConfiguration(
+            abstract: "Set an audio track to Flex Pitch. Does not save the project."
+        )
+
+        @Argument(help: "Name or number of an audio track.")
+        var track: String
+
+        @OptionGroup var target: ProjectOption
+
+        func run() throws {
+            let selected = try target.app().enableFlexPitch(on: track)
+            print("\(selected.name)  Flex Pitch")
+        }
+    }
 
     struct List: ParsableCommand {
         static let configuration = CommandConfiguration(abstract: "List the tracks.")
